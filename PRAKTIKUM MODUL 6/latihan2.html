@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil PTIK FKIP UNS</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      line-height: 1.6;
+    }
+
+    h2 {
+      color: #003399;
+    }
+
+    .highlight {
+      color: red;
+      background-color: yellow;
+      font-weight: bold;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background-color: #003399;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #001f66;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>PTIK FKIP UNS</h2>
+
+  <p id="p1">
+    The Faculty of Teacher Training and Education, Sebelas Maret University, Surakarta 
+    is an Educational Personnel Education Institution (LPTK) which has 24 study programs in 6 majors. 
+    Each study program has its own characteristics in producing superior, strong and intelligent educational staff.
+  </p>
+
+  <p id="p2">
+    The Informatics and Computer Technology Education (PTIK) study program is planned to take shelter 
+    in the management of the Engineering and Vocational Education (PTK) department. 
+    This placement revises our previous statement, where the PTIK study program is under the P.MIPA department. 
+    PTIK is a study program that will produce graduates who are prioritized to teach in vocational/vocational programs. 
+    So, it would be better if PTIK was under the PTK department which oversees vocational programs such as 
+    Building Engineering Education, and Mechanical Engineering Education. 
+    To meet the needs of lecturers in the field of information technology that cannot be met by the PTK department, 
+    PTIK will conduct resource sharing with the mathematics study program.
+  </p>
+
+  <button onclick="toggleHighlight()">Highlight Paragraf</button>
+
+  <script>
+    let highlighted = false;
+
+    function toggleHighlight() {
+      const p1 = document.getElementById("p1");
+      const p2 = document.getElementById("p2");
+
+      if (!highlighted) {
+        p1.innerHTML = p1.innerHTML
+          .replace("The Faculty of Teacher Training and Education, Sebelas Maret University", "<span class='highlight'>The Faculty of Teacher Training and Education, Sebelas Maret University</span>")
+          .replace("Educational Personnel Education Institution (LPTK)", "<span class='highlight'>Educational Personnel Education Institution (LPTK)</span>")
+          .replace("superior, strong and intelligent educational staff", "<span class='highlight'>superior, strong and intelligent educational staff</span>");
+
+        p2.innerHTML = p2.innerHTML
+          .replace("The Informatics and Computer Technology Education (PTIK)", "<span class='highlight'>The Informatics and Computer Technology Education (PTIK)</span>")
+          .replace("Engineering and Vocational Education (PTK)", "<span class='highlight'>Engineering and Vocational Education (PTK)</span>")
+          .replace("prioritized to teach in vocational/vocational programs", "<span class='highlight'>prioritized to teach in vocational/vocational programs</span>")
+          .replace("Building Engineering Education, and Mechanical Engineering Education", "<span class='highlight'>Building Engineering Education, and Mechanical Engineering Education</span>")
+          .replace("resource sharing with the mathematics study program", "<span class='highlight'>resource sharing with the mathematics study program</span>");
+        highlighted = true;
+      } else {
+        p1.innerHTML = `
+        The Faculty of Teacher Training and Education, Sebelas Maret University, Surakarta 
+        is an Educational Personnel Education Institution (LPTK) which has 24 study programs in 6 majors. 
+        Each study program has its own characteristics in producing superior, strong and intelligent educational staff.`;
+
+        p2.innerHTML = `
+        The Informatics and Computer Technology Education (PTIK) study program is planned to take shelter 
+        in the management of the Engineering and Vocational Education (PTK) department. 
+        This placement revises our previous statement, where the PTIK study program is under the P.MIPA department. 
+        PTIK is a study program that will produce graduates who are prioritized to teach in vocational/vocational programs. 
+        So, it would be better if PTIK was under the PTK department which oversees vocational programs such as 
+        Building Engineering Education, and Mechanical Engineering Education. 
+        To meet the needs of lecturers in the field of information technology that cannot be met by the PTK department, 
+        PTIK will conduct resource sharing with the mathematics study program.`;
+        highlighted = false;
+      }
+    }
+  </script>
+
+</body>
+</html>

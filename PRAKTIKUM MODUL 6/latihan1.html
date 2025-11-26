@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Latihan1 - Kalkulator Sederhana</title>
+</head>
+<body>
+  <h2>Kalkulator Sederhana</h2>
+  <p>Masukkan dua angka kemudian pilih operasi:</p>
+
+  <input type="number" id="angka1" placeholder="Angka pertama">
+  <input type="number" id="angka2" placeholder="Angka kedua">
+
+  <br><br>
+
+  <button onclick="jumlah()">Jumlah (+)</button>
+  <button onclick="kurang()">Kurang (-)</button>
+  <button onclick="kali()">Kali (×)</button>
+  <button onclick="bagi()">Bagi (÷)</button>
+
+  <h3>Hasil: <span id="hasil">0</span></h3>
+
+  <script>
+    function getAngka() {
+      const a = parseFloat(document.getElementById('angka1').value);
+      const b = parseFloat(document.getElementById('angka2').value);
+      return { a, b };
+    }
+
+    function jumlah() {
+      const { a, b } = getAngka();
+      document.getElementById('hasil').innerText = a + b;
+    }
+
+    function kurang() {
+      const { a, b } = getAngka();
+      document.getElementById('hasil').innerText = a - b;
+    }
+
+    function kali() {
+      const { a, b } = getAngka();
+      document.getElementById('hasil').innerText = a * b;
+    }
+
+    function bagi() {
+      const { a, b } = getAngka();
+      if (b === 0) {
+        document.getElementById('hasil').innerText = 'Tidak bisa dibagi 0';
+      } else {
+        document.getElementById('hasil').innerText = a / b;
+      }
+    }
+  </script>
+</body>
+</html>
